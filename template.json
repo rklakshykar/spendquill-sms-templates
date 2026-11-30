@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 1,
+  "version": 2,
   "description": "SpendQuill starter SMS template pack. Templates use the current literal placeholder parsers; examples are fictional. Remote loading is not yet implemented.",
   "smsFormats": [
     {
