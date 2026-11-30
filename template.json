@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "description": "SpendQuill starter SMS template pack. Templates use the current literal placeholder parsers; examples are fictional. Remote loading is not yet implemented.",
+  "smsFormats": [
+    {
+      "id": "txn.icici.acct-upi-debit.v1",
+      "name": "ICICI account UPI debit",
+      "template": "ICICI Bank Acct XX{account} debited for Rs {amount} on {ignore}; {merchant} credited. UPI:{ignore}",
+      "currency": "INR",
+      "kind": "EXPENSE",
+      "example": {
+        "body": "ICICI Bank Acct XX123 debited for Rs 200.00 on 22-Nov-26; Example Bakery credited. UPI:000000000001. Call 18002662 for dispute. SMS BLOCK 123 to 9215676766.",
+        "expected": {
+          "amountMinor": 20000,
+          "accountSuffix": "123",
+          "merchant": "Example Bakery"
+        }
+      }
+    },
+    {
+      "id": "txn.icici.acc-info-debit.v1",
+      "name": "ICICI account debit with info",
+      "template": "ICICI Bank Acc XX{account} debited Rs. {amount} on {ignore} Info{merchant}.Avl Bal Rs. {ignore}",
+      "currency": "INR",
+      "kind": "EXPENSE",
+      "example": {
+        "body": "ICICI Bank Acc XX123 debited Rs. 7,000.00 on 07-Sep-26 InfoEBA*EXAMPLE.Avl Bal Rs. 23,746.60.To dispute call 18002662 or SMS BLOCK 123 to 9215676766",
+        "expected": {
+          "amountMinor": 700000,
+          "accountSuffix": "123",
+          "merchant": "EBA*EXAMPLE"
+        }
+      }
+    },
+    {
+      "id": "txn.hdfc.card-upi-debit.v1",
+      "name": "HDFC card UPI transaction",
+      "template": "Txn Rs.{amount}\nOn HDFC Bank Card {account}\nAt *{merchant}\nby UPI {ignore}\nOn {ignore}\nNot You?\n{ignore}",
+      "currency": "INR",
+      "kind": "EXPENSE",
+      "example": {
+        "body": "Txn Rs.10.00\nOn HDFC Bank Card 1234\nAt *example@upi\nby UPI 000000000002\nOn 14-11\nNot You?\nCall 18002586161/SMS BLOCK CC 1234 to 7308080808",
+        "expected": {
+          "amountMinor": 1000,
+          "accountSuffix": "1234",
+          "merchant": "example@upi"
+        }
+      }
+    },
+    {
+      "id": "txn.hdfc.card-paid.v1",
+      "name": "HDFC card merchant payment",
+      "template": "Paid INR {amount}\nOn HDFC Bank Card {account}\nat {merchant} on {ignore}\nBal INR {ignore}\nNot You? {ignore}",
+      "currency": "INR",
+      "kind": "EXPENSE",
+      "example": {
+        "body": "Paid INR 187\nOn HDFC Bank Card 1234\nat EXAMPLESHOP on 27-NOV-26 09:55 AM\nBal INR 11451.13\nNot You? Call 18002586161/+912261606160/SMS 1234 to 7308080808",
+        "expected": {
+          "amountMinor": 18700,
+          "accountSuffix": "1234",
+          "merchant": "EXAMPLESHOP"
+        }
+      }
+    },
+    {
+      "id": "txn.kotak.upi-sent.v1",
+      "name": "Kotak UPI payment",
+      "template": "Sent Rs.{amount} from Kotak Bank A/c X{account} to {merchant} on {ignore}. UPI Ref {ignore}. Not done by you? {ignore}",
+      "currency": "INR",
+      "kind": "EXPENSE",
+      "example": {
+        "body": "Sent Rs.520.00 from Kotak Bank A/c X1234 to Example Club on 15-11-26. UPI Ref 000000000003. Not done by you? Tap https://example.invalid/report",
+        "expected": {
+          "amountMinor": 52000,
+          "accountSuffix": "1234",
+          "merchant": "Example Club"
+        }
+      }
+    },
+    {
+      "id": "txn.bobcard.spent.v1",
+      "name": "BOBCARD merchant spend",
+      "template": "ALERT: INR {amount} is spent on your BOBCARD ending {account} at {merchant} on {ignore}. Available credit limit is Rs {ignore}",
+      "currency": "INR",
+      "kind": "EXPENSE",
+      "example": {
+        "body": "ALERT: INR 171.00 is spent on your BOBCARD ending 1234 at Example Grocery on 05-11-2026. Available credit limit is Rs .00, Current outstanding is Rs 166.00. Not you? Call 18002090 (toll-free)",
+        "expected": {
+          "amountMinor": 17100,
+          "accountSuffix": "1234",
+          "merchant": "Example Grocery"
+        }
+      }
+    },
+    {
+      "id": "txn.bobcard.masked-spent.v1",
+      "name": "BOBCARD masked merchant spend",
+      "template": "ALERT: INR {amount} is spent on your BOBCARD ending XX{account} at {merchant} on {ignore}. Available credit limit is Rs {ignore}",
+      "currency": "INR",
+      "kind": "EXPENSE",
+      "example": {
+        "body": "ALERT: INR 171.00 is spent on your BOBCARD ending XX34 at Example Grocery on 05-11-2026. Available credit limit is Rs .00, Current outstanding is Rs 166.00. Not you? Call 18002090 (toll-free)",
+        "expected": {
+          "amountMinor": 17100,
+          "accountSuffix": "34",
+          "merchant": "Example Grocery"
+        }
+      }
+    },
+    {
+      "id": "txn.icici.card-usd-spend.v1",
+      "name": "ICICI card USD spend",
+      "template": "USD {amount} spent using ICICI Bank Card XX{account} on {ignore} on {merchant}. Avl Limit: INR {ignore}",
+      "currency": "USD",
+      "kind": "EXPENSE",
+      "example": {
+        "body": "USD 25.00 spent using ICICI Bank Card XX1234 on 17-Nov-26 on EXAMPLE *Store. Avl Limit: INR 14,13,460.32. If not you, call 1800 2662/SMS BLOCK 1234 to 9215676766.",
+        "expected": {
+          "amountMinor": 2500,
+          "accountSuffix": "1234",
+          "merchant": "EXAMPLE *Store"
+        }
+      }
+    },
+    {
+      "id": "txn.account-credit-counterparty.v1",
+      "name": "Account credit with counterparty",
+      "template": "{ignore} Bank A/c XX{account} has been credited with INR {amount} on {ignore}. {merchant} debited.",
+      "currency": "INR",
+      "kind": "INCOME",
+      "example": {
+        "body": "Example Bank A/c XX34 has been credited with INR 375.50 on 22-Nov-26. Example Employer debited.",
+        "expected": {
+          "amountMinor": 37550,
+          "accountSuffix": "34",
+          "merchant": "Example Employer"
+        }
+      }
+    }
+  ],
+  "billSmsFormats": [
+    {
+      "id": "bill.card-statement-generated.v1",
+      "name": "Card statement generated",
+      "template": "Statement for {ignore} **{account} for {ignore} is generated. Pay Total: Rs {amount} or Min Due: Rs {ignore} by {dueDate}. {ignore}",
+      "currency": "INR",
+      "dateFormat": "dd-MM-yy",
+      "kind": "CREDIT_CARD",
+      "issuer": "",
+      "sender": "",
+      "billerId": "",
+      "enabled": true,
+      "example": {
+        "sender": "",
+        "body": "Statement for HDFC **1234 for NOV26 is generated. Pay Total: Rs 1000 or Min Due: Rs 200 by 02-12-26. View on mobile app.",
+        "expected": {
+          "amountMinor": 100000,
+          "accountSuffix": "1234",
+          "dueDate": "2026-12-02",
+          "card": true
+        }
+      }
+    },
+    {
+      "id": "bill.icici.statement-email.v1",
+      "name": "ICICI statement email notice",
+      "template": "ICICI Bank Credit Card XX{account} Statement is sent to {ignore}. Total of Rs {amount} or minimum of Rs {ignore} is due by {dueDate}.",
+      "currency": "INR",
+      "dateFormat": "dd-MMM-yy",
+      "kind": "CREDIT_CARD",
+      "issuer": "",
+      "sender": "",
+      "billerId": "",
+      "enabled": true,
+      "example": {
+        "sender": "",
+        "body": "ICICI Bank Credit Card XX1234 Statement is sent to ex***@example.invalid. Total of Rs 4,961.98 or minimum of Rs 250.00 is due by 05-JUN-26.",
+        "expected": {
+          "amountMinor": 496198,
+          "accountSuffix": "1234",
+          "dueDate": "2026-06-05",
+          "card": true
+        }
+      }
+    },
+    {
+      "id": "bill.idfc.first-swyp.v1",
+      "name": "IDFC FIRST SWYP eStatement",
+      "template": "Hey! eStatement for your FIRST SWYP Credit Card XX{account} is here {ignore} Payment Due by {dueDate} Min Due: INR {ignore} Total Due: INR {amount} Pay {ignore}",
+      "currency": "INR",
+      "dateFormat": "dd-MM-yyyy",
+      "kind": "CREDIT_CARD",
+      "issuer": "",
+      "sender": "",
+      "billerId": "",
+      "enabled": true,
+      "example": {
+        "sender": "",
+        "body": "Hey! eStatement for your FIRST SWYP Credit Card XX1234 is here https://example.invalid/statement Access your statement by using your DOB in DDMM format Payment Due by 05-07-2026 Min Due: INR 0.00 Total Due: INR 0.00 Pay in full. IDFC FIRST Bank",
+        "expected": {
+          "amountMinor": 0,
+          "accountSuffix": "1234",
+          "dueDate": "2026-07-05",
+          "card": true
+        }
+      }
+    },
+    {
+      "id": "bill.provider-invoice.v1",
+      "name": "Provider invoice",
+      "template": "STREAMBOX invoice #{ignore}: price INR {amount}; settle {dueDate}; reference {account}.",
+      "currency": "INR",
+      "dateFormat": "yyyy-MM-dd",
+      "kind": "BILL",
+      "issuer": "",
+      "sender": "",
+      "billerId": "",
+      "enabled": true,
+      "example": {
+        "sender": "",
+        "body": "STREAMBOX invoice #EXAMPLE-001: price INR 1,299.50; settle 2026-12-02; reference 34.",
+        "expected": {
+          "amountMinor": 129950,
+          "accountSuffix": "34",
+          "dueDate": "2026-12-02",
+          "card": false
+        }
+      }
+    }
+  ]
+}
