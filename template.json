@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 3,
+  "version": 4,
   "description": "SpendQuill SMS template pack for the literal transaction and bill parsers. Examples are fictional.",
   "smsFormats": [
     {
@@ -75,6 +75,21 @@
           "amountMinor": 52000,
           "accountSuffix": "1234",
           "merchant": "Example Club"
+        }
+      }
+    },
+    {
+      "id": "txn.kotak.ac-utr-sent.v1",
+      "name": "Kotak account transfer with UTR",
+      "template": "Sent Rs.{amount} from Kotak Bank AC X{account} to {merchant} on {ignore}.UTR:{ignore}.Click {ignore} for dispute",
+      "currency": "INR",
+      "kind": "EXPENSE",
+      "example": {
+        "body": "Sent Rs.106000.00 from Kotak Bank AC X1234 to X5678 on 01-12-26.UTR:000000000004.Click https://example.invalid/report for dispute",
+        "expected": {
+          "amountMinor": 10600000,
+          "accountSuffix": "1234",
+          "merchant": "X5678"
         }
       }
     },
