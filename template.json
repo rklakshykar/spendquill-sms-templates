@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 2,
-  "description": "SpendQuill starter SMS template pack. Templates use the current literal placeholder parsers; examples are fictional. Remote loading is not yet implemented.",
+  "version": 3,
+  "description": "SpendQuill SMS template pack for the literal transaction and bill parsers. Examples are fictional.",
   "smsFormats": [
     {
       "id": "txn.icici.acct-upi-debit.v1",
@@ -135,6 +135,21 @@
           "amountMinor": 37550,
           "accountSuffix": "34",
           "merchant": "Example Employer"
+        }
+      }
+    },
+    {
+      "id": "txn.idfc.savings-monthly-interest.v1",
+      "name": "IDFC FIRST savings interest",
+      "template": "Monthly interest of INR.{amount} earned on your Savings A/c XX{account} has been credited to your A/C on {ignore}. New bal: INR.{ignore}. IDFC FIRST Bank",
+      "currency": "INR",
+      "kind": "INCOME",
+      "example": {
+        "body": "Monthly interest of INR.74.00 earned on your Savings A/c XX1234 has been credited to your A/C on 30-11-2026. New bal: INR.1000.00. IDFC FIRST Bank",
+        "expected": {
+          "amountMinor": 7400,
+          "accountSuffix": "1234",
+          "merchant": "IDFC FIRST savings interest"
         }
       }
     }
