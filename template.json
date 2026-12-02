@@ -1,8 +1,23 @@
 {
   "schemaVersion": 1,
-  "version": 4,
+  "version": 5,
   "description": "SpendQuill SMS template pack for the literal transaction and bill parsers. Examples are fictional.",
   "smsFormats": [
+    {
+      "id": "txn.hsbc.card-used.v1",
+      "name": "HSBC credit card purchase",
+      "template": "HSBC Credit Card xx{account} used at {merchant} for INR {amount} on {ignore}. Avl limit INR {ignore}; due INR {ignore}. Call {ignore} to report fraud.",
+      "currency": "INR",
+      "kind": "EXPENSE",
+      "example": {
+        "body": "HSBC Credit Card xx1234 used at EXAMPLE*SHOP for INR 4745.25 on 02/12/26. Avl limit INR 512254.75; due INR 4745.25. Call +914065118002 to report fraud.",
+        "expected": {
+          "amountMinor": 474525,
+          "accountSuffix": "1234",
+          "merchant": "EXAMPLE*SHOP"
+        }
+      }
+    },
     {
       "id": "txn.icici.acct-upi-debit.v1",
       "name": "ICICI account UPI debit",
